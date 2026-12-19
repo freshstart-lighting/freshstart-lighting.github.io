@@ -248,7 +248,7 @@ $('#app').innerHTML=`
 <header><div><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
 <div class="savebox"><span id="stat" aria-live="polite"></span><button id="howto" class="howbtn">How to use</button><button id="cloudbtn" class="cloudbtn" data-s="off"><i></i><span>Cloud</span></button><button id="save" class="pri">Save plot</button></div></header>
 <div id="banner"></div>
-<div class="bar"><div class="pal" role="toolbar" aria-label="Add to the plot">${Object.keys(T).map(t=>`<button data-add="${t}" aria-pressed="false" title="Add ${T[t].n}"><svg viewBox="-1.9 -1.15 3.8 2.3" aria-hidden="true"><g class="sym" transform="rotate(${t==='bar'?0:-90})">${SYM[t]}</g></svg>${T[t].n}</button>`).join('')}<button data-a="pipe">+ Pipe</button><button data-a="set">+ Set piece</button><button data-a="pulpit">+ Pulpit</button><button data-a="pbox">+ 4-gang box</button><button data-a="rack">+ Dimmer rack</button></div>
+<div class="bar"><div class="pal" role="toolbar" aria-label="Add to the plot">${Object.keys(T).map(t=>`<button data-add="${t}" aria-pressed="false" title="Add ${T[t].n}"><svg viewBox="-1.9 -1.15 3.8 2.3" aria-hidden="true"><g class="sym" transform="rotate(${t==='bar'?0:-90})">${SYM[t]}</g></svg>${T[t].n}</button>`).join('')}<button data-a="pipe">+ Pipe</button><button data-a="set">+ Set piece</button><button data-a="pulpit">+ Pulpit</button><button data-add="pbox" aria-pressed="false" title="Click the plot where the box goes">+ 4-gang box</button><button data-a="rack">+ Dimmer rack</button></div>
 <div class="acts"><button data-a="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button data-a="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><button data-a="rot" title="Rotate 45° (R)">Rotate</button><button data-a="dup" title="Duplicate (Ctrl+D)">Duplicate</button><button data-a="del" class="dan" title="Delete">Delete</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="fit">Fit</button></div></div>
 <div class="work"><div><div class="views" role="group" aria-label="View" hidden><button data-mode="plot" aria-pressed="true">Plot</button><button data-mode="split" aria-pressed="false" title="Plot and 3D side by side">Split</button><button data-mode="3d" aria-pressed="false">3D view</button></div><label class="optchk" title="Shows the room as it looks in the church photos (side screens, moving lights, lip lights, drapes, drum shield, columns). Not part of the plot; still to be decided."><input type="checkbox" id="opt-photo"> Photo option (TBD)</label>
 <div class="bar3" id="bar3" hidden><button data-v3="house">House</button><button data-v3="booth">Back of house</button><button data-v3="sr">Stage right</button><button data-v3="sl">Stage left</button><button data-v3="top">Overhead</button><button data-v3="pulpit">From the stage</button><label class="chk"><input type="checkbox" id="o3-beams" checked>Beams</label><label class="chk"><input type="checkbox" id="o3-chairs" checked>Chairs</label><label class="chk"><input type="checkbox" id="o3-labels" checked>Labels</label><label class="chk">Haze <input type="range" id="o3-haze" min="0" max="2" step="0.1" value="1"></label><button data-v3="snap">3D · PNG</button></div>
@@ -299,9 +299,9 @@ function drawPlot(print,mq){
   for(const r of racks()){const c=sel.has(r.id)?' sel':'',x0=r.x-r.w/2,y0=-r.y-r.dp/2;let ln='';for(let k=1;k<4;k++)ln+=`M${r3(x0)} ${r3(y0+r.dp*k/4)}H${r3(x0+r.w)}`;
     s+=`<g class="set rack${c}" data-id="${r.id}"><rect x="${r3(x0)}" y="${r3(y0)}" width="${r.w}" height="${r.dp}"/><path class="trl" d="${ln}"/>${tx(r.x,y0-1.1,.55,String(r.name).toUpperCase(),'t',' text-anchor="middle" font-weight="700"')}${tx(r.x,y0-.4,.42,r.n+' × '+r.kw+'kW · '+r.u+'/'+r.a+'–'+(r.a+r.n-1),'t mute',' text-anchor="middle"')}</g>`}
   // 4-gang power boxes: box number, and the circuit number over each outlet
-  for(const b of pboxes()){const c=sel.has(b.id)?' sel':'',n=pbN(b),w=Math.max(1.6,n*.5),x0=b.x-w/2,y0=-b.y-.35,c0=pbC0(b);let o='',nums='';
+  let pbS='';for(const b of pboxes()){const c=sel.has(b.id)?' sel':'',n=pbN(b),w=Math.max(1.6,n*.5),x0=b.x-w/2,y0=-b.y-.35,c0=pbC0(b);let o='',nums='';
     for(let k=0;k<n;k++){const cx=x0+.25+k*(w-.5)/Math.max(1,n-1);o+=`<circle cx="${r3(cx)}" cy="${r3(-b.y)}" r=".16"/>`;nums+=tx(cx,y0-.12,.3,String(c0+k),'t',' text-anchor="middle"')}
-    s+=`<g class="set pbox${c}" data-id="${b.id}"><rect x="${r3(x0)}" y="${r3(y0)}" width="${r3(w)}" height=".7"/>${o}${nums}${tx(b.x,y0+1.25,.4,(b.name||'PB '+(b.n||1)).toUpperCase(),'t',' text-anchor="middle" font-weight="700"')}</g>`}
+    pbS+=`<g class="set pbox${c}" data-id="${b.id}"><rect x="${r3(x0)}" y="${r3(y0)}" width="${r3(w)}" height=".7"/>${o}${nums}${tx(b.x,y0+1.25,.4,(b.name||'PB '+(b.n||1)).toUpperCase(),'t',' text-anchor="middle" font-weight="700"')}</g>`}
   // sets
   for(const i of D.items){if(i.k!=='set')continue;const c=sel.has(i.id)?' sel':'';
     s+=`<g class="set${c}" data-id="${i.id}"><rect x="${r3(i.x-i.w/2)}" y="${r3(-i.y-i.dp/2)}" width="${i.w}" height="${i.dp}"/>${tx(i.x,-i.y+.22,.6,String(i.label).toUpperCase(),'t mute',' text-anchor="middle"')}</g>`}
@@ -323,6 +323,7 @@ function drawPlot(print,mq){
     if(L.addr&&f.a>0){s+=tx(ux*k,uy*k+.13,.34,f.u+'/'+f.a,'t mute',' text-anchor="middle"');k+=.45}
     if(L.circ&&f.circ>0)s+=tx(ux*k,uy*k+.13,.34,'PWR '+f.circ,'t mute',' text-anchor="middle"');
     s+='</g>'}
+  s+=pbS;// power boxes sit on top so a click always picks the box, not a light under it
   s+=drawPhoto(print?null:Fr);
   // sheet border and title strip
   const X0=Fr.x0+.5,Y0=Fr.y0+.5,X1=Fr.x1-.5,Y1=Fr.y1-.5,T0=Fr.tx,TW=X1-T0,st=D.sheet;
@@ -444,10 +445,14 @@ function banner(msg,btn,fn,onClose){const el=$('#banner');el.innerHTML=`<div cla
 /* ---------- actions ---------- */
 function snapv(v,free){return free?v:Math.round(v/.25)*.25}
 function nearPipe(x,y,tol,skip){let best=null,bd=tol;for(const p of pipes()){if(skip&&skip.has(p))continue;if(x<Math.min(p.x1,p.x2)-1||x>Math.max(p.x1,p.x2)+1)continue;const d=Math.abs(y-p.y);if(d<bd){bd=d;best=p}}return best}
-function place(pt,free){const x=snapv(pt.x,free),y0=-pt.y,p=nearPipe(x,y0,.9),t=addMode;
+function place(pt,free){const x=snapv(pt.x,free),y0=-pt.y,t=addMode;
+  if(t==='pbox'){const b=newBox(x,snapv(y0,free));setAdd('pbox');sel=new Set([b.id]);commit();renderAll();return}
+  const p=nearPipe(x,y0,.9);
   const f={k:'fx',id:nid(),t,x,y:p?p.y:snapv(y0,free),rot:0,purpose:'',color:'',ch:maxCh()+1,u:1,a:0,ftp:T[t].ch,note:T[t].conv?'575W on dimmer':''};const dm=T[t].conv?nextDim():0;if(dm){f.dim=dm;sync()}else Object.assign(f,nextAddr(f.ftp));
   D.items.push(f);sel=new Set([f.id]);commit();renderAll()}
-function setAdd(t){addMode=addMode===t?null:t;document.querySelectorAll('[data-add]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.add===addMode));const tip=$('#tip');tip.hidden=!addMode;if(addMode)tip.textContent=`Click or tap to place ${T[addMode].n}s · Esc to stop`;svg.classList.toggle('adding',!!addMode)}
+// A 4-gang box stands on its own: it is not hung on a bar and no light is plugged into it until you set that light's Power circuit.
+function newBox(x,y){const n=pboxes().reduce((m,b)=>Math.max(m,+b.n||0),0)+1,c0=pboxes().reduce((m,b)=>Math.max(m,pbC0(b)+pbN(b)-1),0)+1;const b={k:'pbox',id:nid(),name:'PB '+n,n,c0,outlets:4,x:r3(x),y:r3(y)};D.items.push(b);return b}
+function setAdd(t){addMode=addMode===t?null:t;document.querySelectorAll('[data-add]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.add===addMode));const tip=$('#tip');tip.hidden=!addMode;if(addMode)tip.textContent=addMode==='pbox'?'Click or tap where the 4-gang box goes · Esc to cancel':`Click or tap to place ${T[addMode].n}s · Esc to stop`;svg.classList.toggle('adding',!!addMode)}
 function act(a){
   if(a==='undo')return doUndo();if(a==='redo')return doRedo();
   if(a==='fit')return fit();
@@ -459,7 +464,7 @@ function act(a){
   else if(a==='dimall'){dimPatch(fxs().filter(f=>T[f.t]?.conv),1)}
   else if(a==='dimsel'){const n=Math.max(1,+$('#m-dim').value|0);dimPatch(F.filter(f=>T[f.t]?.conv),n)}
   else if(a==='pulpit'){const p={k:'set',id:nid(),label:'Pulpit',x:0,y:2,w:2.5,dp:2,h:3.5};D.items.push(p);sel=new Set([p.id])}
-  else if(a==='pbox'){const n=pboxes().reduce((m,b)=>Math.max(m,+b.n||0),0)+1;const p={k:'pbox',id:nid(),name:'PB '+n,n,c0:(n-1)*4+1,outlets:4,x:r3(-D.stage.w/2+2+((n-1)*4)%Math.max(4,D.stage.w-4)),y:1};D.items.push(p);sel=new Set([p.id])}
+  else if(a==='pbox'){return setAdd('pbox')}
   else if(a==='pbnum'){const B=pboxes().slice().sort((p,q)=>p.y-q.y||p.x-q.x),moves=[];let c=1;
     B.forEach((b,i)=>{const o=pbC0(b),n=pbN(b);moves.push({o,n,c});if(/^PB \d+$/.test(b.name||'')||!b.name)b.name='PB '+(i+1);b.n=i+1;b.c0=c;c+=n});
     for(const f of fxs()){const m=moves.find(m=>f.circ>=m.o&&f.circ<m.o+m.n);if(m)f.circ=m.c+(f.circ-m.o)}}
@@ -763,7 +768,7 @@ const GUIDE=`<div class="gbox" role="dialog" aria-modal="true" aria-labelledby="
 <li><b>Move it:</b> drag it. Arrow keys nudge it, <kbd>R</kbd> rotates it 45°.</li>
 <li><b>Edit it:</b> click a light and fill in channel, purpose, color, dimmer or DMX address in the panel on the right.</li>
 <li><b>Addresses for the light board:</b> click a light and set its <b>Universe</b> and <b>Start address</b> (Source Fours get a <b>Dimmer</b> number and take their address from the dimmer rack). Type the console fixture in <b>Board fixture</b>, for example the make, model and mode. To address many lights at once, select them and use <b>Patch in channel order</b>. A red note warns when two lights overlap. To print addresses on the plot, click empty space and tick <b>DMX addresses</b> under <b>Show on the plot</b>, and press <b>Light board patch · CSV</b> under Export for the list to enter in the console (channel, universe/address, fixture and mode, in channel order).</li>
-<li><b>4-gang power boxes:</b> press <b>+ 4-gang box</b> and drag it into place. Each box shows its number and the circuit number over each outlet (box 1 = circuits 1–4, box 2 = 5–8 …). Click a light and type its <b>Power circuit</b>, or select several lights and use <b>Assign in channel order</b>. <b>Number all boxes</b> renumbers them in order and keeps every light on its outlet. Tick <b>Power circuits</b> under Show on the plot to print them, and both CSV exports list each light's circuit and box.</li>
+<li><b>4-gang power boxes:</b> press <b>+ 4-gang box</b>, then click the spot on the plot where it goes (Esc cancels). A box stands on its own — it is not tied to a bar or a light. A light only plugs into it when you give that light a Power circuit. Each box shows its number and the circuit number over each outlet (box 1 = circuits 1–4, box 2 = 5–8 …). Click a light and type its <b>Power circuit</b>, or select several lights and use <b>Assign in channel order</b>. <b>Number all boxes</b> renumbers them in order and keeps every light on its outlet. Tick <b>Power circuits</b> under Show on the plot to print them, and both CSV exports list each light's circuit and box.</li>
 <li><b>Bars:</b> <b>+ Pipe</b> adds a bar. Click it to rename it, set its length (or pick 8–30 ft or stage width), trim height and position. <b>Delete bar and its lights</b> removes both; <b>Delete bar only</b> keeps the lights.</li>
 <li><b>Several at once:</b> Shift-click lights or drag a box around them, then number channels, patch addresses or patch them to the dimmer rack together.</li>
 <li><b>Pipes, set pieces and the rack:</b> click one to rename it, change its trim height or size. Click empty space to edit the title block and room sizes (stage width, depth, extension, seating).</li>
