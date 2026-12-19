@@ -137,7 +137,7 @@ bar:'<rect x="-1.65" y="-.24" width="3.3" height=".48" rx=".06"/><path d="M-1.24
 blind:'<rect x="-.82" y="-.45" width="1.64" height=".9" rx=".08"/><circle cx="-.4" r=".3" class="thin"/><circle cx=".4" r=".3" class="thin"/>',
 strobe:'<rect x="-.75" y="-.35" width="1.5" height=".7" rx=".08"/><path d="M-.5 0L-.25-.18L0 .18L.25-.18L.5 0" class="thin"/>',
 haze:'<rect x="-.6" y="-.8" width="1.2" height="1.6" rx=".22"/><path d="M-.25.3Q0-.1.25.3M-.25-.15Q0-.55.25-.15" class="thin"/>'};
-const SVGCSS=".sym>*{fill:#fff;stroke:#111;stroke-width:.07}.photo-opt .sym>*{stroke:#7b4fc9}.photo-opt .sym .dot{fill:#7b4fc9}.sym .thin{fill:none;stroke-width:.045}.sym .dot{fill:#111}.sel .sym>*{stroke:#c8371e;stroke-width:.12}.sel .sym .thin{stroke-width:.06}.sel .sym .dot{fill:#c8371e}.halo{fill:none;stroke:none}.bad .halo{stroke:#d11;stroke-width:.13;stroke-dasharray:.25 .15}.hit{fill:transparent;stroke:none}.bub{fill:#fff;stroke:#111;stroke-width:.05}.sel .bub{stroke:#c8371e;stroke-width:.09}.t{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;fill:#111}.mute{fill:#55504a}.un{paint-order:stroke;stroke:#fff;stroke-width:.09}.pl{stroke:#111;stroke-width:.16;stroke-linecap:butt;fill:none}.tr{fill:#fff;stroke:#111;stroke-width:.06}.trl{fill:none;stroke:#111;stroke-width:.035}.phit{stroke:transparent;stroke-width:1.3;fill:none}.pipe.sel .pl,.pipe.sel .tr,.pipe.sel .trl{stroke:#c8371e}.pipe.sel .t{fill:#c8371e}.set rect{fill:none;stroke:#55504a;stroke-width:.05;stroke-dasharray:.35 .18}.set.sel rect{stroke:#c8371e;stroke-width:.1}.stg{fill:#fff;stroke:#111;stroke-width:.14}.house{fill:none;stroke:#8a847a;stroke-width:.06;stroke-dasharray:.7 .35}.cl{stroke:#55504a;stroke-width:.05;stroke-dasharray:1 .25 .2 .25;fill:none}.dim{stroke:#111;stroke-width:.035;fill:none}.mq{fill:rgba(200,55,30,.08);stroke:#c8371e;stroke-width:.06}.bd{fill:none;stroke:#111}.rack rect{fill:#fff;stroke:#111;stroke-width:.08;stroke-dasharray:none}.rack.sel rect{stroke:#c8371e;stroke-width:.12}";
+const SVGCSS=".sym>*{fill:#fff;stroke:#111;stroke-width:.07}.photo-opt .sym>*{stroke:#7b4fc9}.photo-opt .sym .dot{fill:#7b4fc9}.sym .thin{fill:none;stroke-width:.045}.sym .dot{fill:#111}.sel .sym>*{stroke:#c8371e;stroke-width:.12}.sel .sym .thin{stroke-width:.06}.sel .sym .dot{fill:#c8371e}.halo{fill:none;stroke:none}.bad .halo{stroke:#d11;stroke-width:.13;stroke-dasharray:.25 .15}.hit{fill:transparent;stroke:none}.bub{fill:#fff;stroke:#111;stroke-width:.05}.sel .bub{stroke:#c8371e;stroke-width:.09}.t{font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;fill:#111}.mute{fill:#55504a}.un{paint-order:stroke;stroke:#fff;stroke-width:.09}.pl{stroke:#111;stroke-width:.16;stroke-linecap:butt;fill:none}.tr{fill:#fff;stroke:#111;stroke-width:.06}.trl{fill:none;stroke:#111;stroke-width:.035}.phit{stroke:transparent;stroke-width:1.3;fill:none}.pipe.sel .pl,.pipe.sel .tr,.pipe.sel .trl{stroke:#c8371e}.pipe.sel .t{fill:#c8371e}.set rect{fill:none;stroke:#55504a;stroke-width:.05;stroke-dasharray:.35 .18}.set.sel rect{stroke:#c8371e;stroke-width:.1}.stg{fill:#fff;stroke:#111;stroke-width:.14}.house{fill:none;stroke:#8a847a;stroke-width:.06;stroke-dasharray:.7 .35}.cl{stroke:#55504a;stroke-width:.05;stroke-dasharray:1 .25 .2 .25;fill:none}.dim{stroke:#111;stroke-width:.035;fill:none}.mq{fill:rgba(200,55,30,.08);stroke:#c8371e;stroke-width:.06}.bd{fill:none;stroke:#111}.rack rect{fill:#fff;stroke:#111;stroke-width:.08;stroke-dasharray:none}.rack.sel rect{stroke:#c8371e;stroke-width:.12}.pbox rect{fill:#f3efe6;stroke:#111;stroke-width:.08;stroke-dasharray:none}.pbox circle{fill:#fff;stroke:#111;stroke-width:.06}.pbox.sel rect,.pbox.sel circle{stroke:#c8371e;stroke-width:.12}";
 const pad2=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
 
@@ -156,7 +156,7 @@ function seed(){
   sym([2,6,10],x=>F('s4par',x,-6,'Front wash','R02',180));
   [10.5,7.5,4.5,1.5,-1.5,-4.5,-7.5,-10.5].forEach((x,i)=>F('s4',x,-12,'Front key · area '+(Math.floor(i/2)+1),'R02',180,'26°'));
   sym([3,9],x=>F('wash',x,-18,'Front color wash','',180));
-  sym([2.5,7.5],x=>F('ers',x,-24,'Camera key','5600K',180));
+  P('Tech balcony',-32,-10,10,12);[-6,-2,2,6].forEach(x=>F('s4',x,-32,'Front fill · tech balcony','R02',180,'19°'));
   [-23.5,-20,-16.5].forEach(x=>{F('s4',x,-10,'Side front from HL','R02',225,'36°');F('s4',x,-20,'Side front from HL','R02',225,'26°')});
   [23.5,20,16.5].forEach(x=>{F('s4',x,-10,'Side front from HR','R02',135,'36°');F('s4',x,-20,'Side front from HR','R02',135,'26°')});
   sym([4,12],x=>F('wash',x,3,'Top wash · downstage'));
@@ -170,13 +170,29 @@ function seed(){
   S('Drums',11,11,7,6);S('Keys',-11,10,5,3);S('Guitar · in-ears',-6.5,10,3,3);S('Guitar',1.5,9,3,3);S('Guitar',-3.5,9,3,3);
   [-9,-3,3,9].forEach((x,i)=>S('Vocal '+(i+1),x,-2.5,3,3));
   it.push({k:'rack',id:nid(),name:'Dimmer rack',n:48,kw:2.4,u:1,a:1,x:-24.5,y:5.5,w:2.5,dp:2});
-  const d={v:3,rev:0,sheet:{venue:'Fresh Start Church',place:'Egg Harbor Township, NJ',show:'Weekend services',seats:'0–800 chairs (flexible)',designer:'Kings Lighting Design',drawn:'',date:today(),revision:'A',sheetno:'LX-1',notes:'Stage is 36 ft wide with a full-width 6 ft stage extension in front (depth is a placeholder). Drums SL, keys SR, in-ear guitar beside the keys, two guitars center, singers on the extension. Sanctuary seats 0–800 on flexible chairs. Source Fours run on the 48-way dimmer rack (1/1–48); LED fixtures start at 1/49. Stage depth, house size, trims and bar positions are placeholders: verify in the room.'},stage:{w:36,d:18,ext:6,sh:3,house:44,hw:64},labels:{ch:true,unit:true,col:true,addr:false,grid:false},items:it};
+  const d={v:VER,rev:0,sheet:{venue:'Fresh Start Church',place:'Egg Harbor Township, NJ',show:'Weekend services',seats:'0–800 chairs (flexible)',designer:'Kings Lighting Design',drawn:'',date:today(),revision:'A',sheetno:'LX-1',notes:'Stage is 36 ft wide with a full-width 6 ft stage extension in front (depth is a placeholder). Drums SL, keys SR, in-ear guitar beside the keys, two guitars center, singers on the extension. Sanctuary seats 0–800 on flexible chairs. Source Fours run on the 48-way dimmer rack (1/1–48); LED fixtures start at 1/49. Stage depth, house size, trims and bar positions are placeholders: verify in the room.'},stage:{w:36,d:18,ext:6,sh:3,house:44,hw:64},labels:{ch:true,unit:true,col:true,addr:false,grid:false},items:it};
   D=d;renumber(fxs(),1);dimPatch(fxs().filter(f=>T[f.t].conv),1);const R=racks()[0];patch(fxs().filter(f=>!T[f.t].conv).sort((a,b)=>a.ch-b.ch),R.u,R.a+R.n);
   return d;
 }
 let D=null;
 // v3: drums and keys swap sides (the in-ear guitar stays beside the keys), and the pulpit comes off the default plot.
-function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=3)return d;
+const VER=4;
+function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=VER)return d;
+  if((+d.v||0)<3)migrate3(d);
+  // v4: house bar 4 has no lights; a tech balcony behind it carries four Source Fours.
+  const P=d.items.filter(i=>i&&i.k==='pipe'),b4=P.find(i=>/house bar 4/i.test(i.name||''));
+  if(b4)d.items=d.items.filter(f=>!(f&&f.k==='fx'&&Math.abs(f.y-b4.y)<.7&&f.x>=Math.min(b4.x1,b4.x2)-1&&f.x<=Math.max(b4.x1,b4.x2)+1));
+  if(!P.some(i=>/tech balcony/i.test(i.name||''))){
+    let mx=0;for(const it of d.items){const n=+String(it.id).slice(1);if(n>mx)mx=n}const id=()=>'i'+(++mx);
+    const y=b4?b4.y-8:-32,rk=d.items.find(i=>i.k==='rack'),fx=d.items.filter(i=>i.k==='fx');
+    let ch=fx.reduce((m,f)=>Math.max(m,f.ch||0),0);const used=new Set(fx.filter(f=>f.dim>0).map(f=>f.dim));let dm=0;
+    const nextDm=()=>{if(!rk)return 0;for(let k=dm+1;k<=rk.n;k++)if(!used.has(k)){used.add(k);dm=k;return k}return 0};
+    d.items.push({k:'pipe',id:id(),name:'Tech balcony',y,x1:-10,x2:10,trim:12,style:'pipe'});
+    [-6,-2,2,6].forEach(x=>{const f={k:'fx',id:id(),t:'s4',x,y,rot:180,purpose:'Front fill · tech balcony',color:'R02',ch:++ch,u:1,a:0,ftp:1,note:'19° · 575W on dimmer'};
+      const k=nextDm();if(k){f.dim=k;f.u=rk.u;f.a=rk.a+k-1}d.items.push(f)});
+  }
+  d.v=VER;return d}
+function migrate3(d){
   const sets=d.items.filter(i=>i&&i.k==='set'),L=i=>String(i.label||''),dr=sets.find(i=>/drum/i.test(L(i))),ky=sets.find(i=>/^keys|keyboard/i.test(L(i)));
   if(dr&&ky){const a=dr.x;dr.x=ky.x;ky.x=a}
   sets.filter(i=>/in-?ears?/i.test(L(i))).forEach(i=>{i.x=-i.x});
@@ -207,6 +223,9 @@ function renumber(list,start){const I=posInfo();list.sort((a,b)=>I[a.id].ord-I[b
 function patch(list,u,a){for(const f of list){const n=Math.max(1,f.ftp|0);if(a+n-1>512){u++;a=1}f.u=u;f.a=a;a+=n}}
 function nextAddr(ftp){let u=1,end=0;for(const f of [...fxs().filter(f=>!onDim(f)),...racks().map(r=>({u:r.u,a:r.a,ftp:r.n}))])if(f.a>0){if(f.u>u){u=f.u;end=0}if(f.u===u)end=Math.max(end,f.a+f.ftp-1)}if(end+ftp>512){u++;end=0}return{u,a:end+1}}
 function racks(){return D.items.filter(i=>i.k==='rack')}
+function pboxes(){return D.items.filter(i=>i.k==='pbox')}
+const pbN=b=>Math.max(1,+b.outlets||4),pbC0=b=>+b.c0>0?+b.c0:((+b.n||1)-1)*4+1;
+function boxOf(c){if(!(c>0))return null;return pboxes().find(b=>c>=pbC0(b)&&c<pbC0(b)+pbN(b))||null}
 const onDim=f=>T[f.t]?.conv&&f.dim>0&&racks().length>0;
 function sync(){const R=racks()[0];if(!R)return;for(const f of fxs())if(T[f.t]?.conv&&f.dim>0){f.u=R.u;f.a=R.a+f.dim-1;f.ftp=1}}
 function dimPatch(list,start){const I=posInfo();list.sort((a,b)=>(a.ch||1e9)-(b.ch||1e9)||I[a.id].ord-I[b.id].ord).forEach((f,i)=>{f.dim=start+i;f.ftp=1});sync()}
@@ -227,7 +246,7 @@ $('#app').innerHTML=`
 <header><div><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
 <div class="savebox"><span id="stat" aria-live="polite"></span><button id="howto" class="howbtn">How to use</button><button id="cloudbtn" class="cloudbtn" data-s="off"><i></i><span>Cloud</span></button><button id="save" class="pri">Save plot</button></div></header>
 <div id="banner"></div>
-<div class="bar"><div class="pal" role="toolbar" aria-label="Add to the plot">${Object.keys(T).map(t=>`<button data-add="${t}" aria-pressed="false" title="Add ${T[t].n}"><svg viewBox="-1.9 -1.15 3.8 2.3" aria-hidden="true"><g class="sym" transform="rotate(${t==='bar'?0:-90})">${SYM[t]}</g></svg>${T[t].n}</button>`).join('')}<button data-a="pipe">+ Pipe</button><button data-a="set">+ Set piece</button><button data-a="pulpit">+ Pulpit</button><button data-a="rack">+ Dimmer rack</button></div>
+<div class="bar"><div class="pal" role="toolbar" aria-label="Add to the plot">${Object.keys(T).map(t=>`<button data-add="${t}" aria-pressed="false" title="Add ${T[t].n}"><svg viewBox="-1.9 -1.15 3.8 2.3" aria-hidden="true"><g class="sym" transform="rotate(${t==='bar'?0:-90})">${SYM[t]}</g></svg>${T[t].n}</button>`).join('')}<button data-a="pipe">+ Pipe</button><button data-a="set">+ Set piece</button><button data-a="pulpit">+ Pulpit</button><button data-a="pbox">+ 4-gang box</button><button data-a="rack">+ Dimmer rack</button></div>
 <div class="acts"><button data-a="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button data-a="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><button data-a="rot" title="Rotate 45° (R)">Rotate</button><button data-a="dup" title="Duplicate (Ctrl+D)">Duplicate</button><button data-a="del" class="dan" title="Delete">Delete</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="fit">Fit</button></div></div>
 <div class="work"><div><div class="views" role="group" aria-label="View" hidden><button data-mode="plot" aria-pressed="true">Plot</button><button data-mode="split" aria-pressed="false" title="Plot and 3D side by side">Split</button><button data-mode="3d" aria-pressed="false">3D view</button></div><label class="optchk" title="Shows the room as it looks in the church photos (side screens, moving lights, lip lights, drapes, drum shield, columns). Not part of the plot; still to be decided."><input type="checkbox" id="opt-photo"> Photo option (TBD)</label>
 <div class="bar3" id="bar3" hidden><button data-v3="house">House</button><button data-v3="booth">Back of house</button><button data-v3="sr">Stage right</button><button data-v3="sl">Stage left</button><button data-v3="top">Overhead</button><button data-v3="pulpit">From the stage</button><label class="chk"><input type="checkbox" id="o3-beams" checked>Beams</label><label class="chk"><input type="checkbox" id="o3-chairs" checked>Chairs</label><label class="chk"><input type="checkbox" id="o3-labels" checked>Labels</label><label class="chk">Haze <input type="range" id="o3-haze" min="0" max="2" step="0.1" value="1"></label><button data-v3="snap">3D · PNG</button></div>
@@ -277,6 +296,10 @@ function drawPlot(print,mq){
   // racks
   for(const r of racks()){const c=sel.has(r.id)?' sel':'',x0=r.x-r.w/2,y0=-r.y-r.dp/2;let ln='';for(let k=1;k<4;k++)ln+=`M${r3(x0)} ${r3(y0+r.dp*k/4)}H${r3(x0+r.w)}`;
     s+=`<g class="set rack${c}" data-id="${r.id}"><rect x="${r3(x0)}" y="${r3(y0)}" width="${r.w}" height="${r.dp}"/><path class="trl" d="${ln}"/>${tx(r.x,y0-1.1,.55,String(r.name).toUpperCase(),'t',' text-anchor="middle" font-weight="700"')}${tx(r.x,y0-.4,.42,r.n+' × '+r.kw+'kW · '+r.u+'/'+r.a+'–'+(r.a+r.n-1),'t mute',' text-anchor="middle"')}</g>`}
+  // 4-gang power boxes: box number, and the circuit number over each outlet
+  for(const b of pboxes()){const c=sel.has(b.id)?' sel':'',n=pbN(b),w=Math.max(1.6,n*.5),x0=b.x-w/2,y0=-b.y-.35,c0=pbC0(b);let o='',nums='';
+    for(let k=0;k<n;k++){const cx=x0+.25+k*(w-.5)/Math.max(1,n-1);o+=`<circle cx="${r3(cx)}" cy="${r3(-b.y)}" r=".16"/>`;nums+=tx(cx,y0-.12,.3,String(c0+k),'t',' text-anchor="middle"')}
+    s+=`<g class="set pbox${c}" data-id="${b.id}"><rect x="${r3(x0)}" y="${r3(y0)}" width="${r3(w)}" height=".7"/>${o}${nums}${tx(b.x,y0+1.25,.4,(b.name||'PB '+(b.n||1)).toUpperCase(),'t',' text-anchor="middle" font-weight="700"')}</g>`}
   // sets
   for(const i of D.items){if(i.k!=='set')continue;const c=sel.has(i.id)?' sel':'';
     s+=`<g class="set${c}" data-id="${i.id}"><rect x="${r3(i.x-i.w/2)}" y="${r3(-i.y-i.dp/2)}" width="${i.w}" height="${i.dp}"/>${tx(i.x,-i.y+.22,.6,String(i.label).toUpperCase(),'t mute',' text-anchor="middle"')}</g>`}
@@ -295,7 +318,8 @@ function drawPlot(print,mq){
     if(L.ch&&f.ch){s+=`<circle class="bub" cx="${r3(ux*k)}" cy="${r3(uy*k)}" r=".45"/>`+tx(ux*k,uy*k+.16,.44,f.ch,'t',' text-anchor="middle" font-weight="700"');k+=.95}
     else k+=.2;
     if(L.col&&f.color){s+=tx(ux*k,uy*k+.13,.36,f.color,'t mute',' text-anchor="middle"');k+=.5}
-    if(L.addr&&f.a>0)s+=tx(ux*k,uy*k+.13,.34,f.u+'/'+f.a,'t mute',' text-anchor="middle"');
+    if(L.addr&&f.a>0){s+=tx(ux*k,uy*k+.13,.34,f.u+'/'+f.a,'t mute',' text-anchor="middle"');k+=.45}
+    if(L.circ&&f.circ>0)s+=tx(ux*k,uy*k+.13,.34,'PWR '+f.circ,'t mute',' text-anchor="middle"');
     s+='</g>'}
   s+=drawPhoto(print?null:Fr);
   // sheet border and title strip
@@ -332,16 +356,21 @@ function renderPanel(){
   if(!S.length){const st=D.sheet,g=D.stage,L=D.labels;
     h=`<h2>Sheet and room<small>Title block, room size and what the plot shows</small></h2>`+inp('Venue','venue',st.venue,'sheet')+inp('Address','place',st.place,'sheet')+inp('Show or use','show',st.show,'sheet')+inp('Seating','seats',st.seats,'sheet')+`<div class="g2">`+inp('Designer','designer',st.designer,'sheet')+inp('Drawn by','drawn',st.drawn,'sheet')+inp('Date','date',st.date,'sheet','date')+inp('Revision','revision',st.revision,'sheet')+inp('Sheet number','sheetno',st.sheetno,'sheet')+`</div><label class="fld"><span>Notes</span><textarea id="sheet-notes" data-s="sheet" data-f="notes">${esc(st.notes)}</textarea></label>
 <h3>Room (feet)</h3><div class="g2">`+inp('Stage width','w',g.w,'stage','number','min="4" step="0.5"')+inp('Stage depth','d',g.d,'stage','number','min="4" step="0.5"')+inp('Extension depth (in front)','ext',g.ext||0,'stage','number','min="0" step="0.5"')+inp('Stage height','sh',g.sh??3,'stage','number','min="0" step="0.25"')+inp('House width','hw',g.hw,'stage','number','min="4" step="1"')+inp('House depth','house',g.house,'stage','number','min="4" step="1"')+`</div>
-<h3>Show on the plot</h3>${[['ch','Channel numbers'],['unit','Unit numbers'],['col','Color / gel codes'],['addr','DMX addresses'],['grid','1 ft grid while editing']].map(([k,l])=>`<label class="chk"><input type="checkbox" id="lab-${k}" data-s="lab" data-f="${k}"${L[k]?' checked':''}>${l}</label>`).join('')}
+<h3>Show on the plot</h3>${[['ch','Channel numbers'],['unit','Unit numbers'],['col','Color / gel codes'],['addr','DMX addresses'],['circ','Power circuits (4-gang)'],['grid','1 ft grid while editing']].map(([k,l])=>`<label class="chk"><input type="checkbox" id="lab-${k}" data-s="lab" data-f="${k}"${L[k]?' checked':''}>${l}</label>`).join('')}
 <p class="note">The stage is 36 ft wide with four center bars and four wing bars over the house. Stage depth, house size, trims and the rig on each bar are placeholders: set the real numbers here and drag things to match.</p>`;
   }else if(S.length===1&&S[0].k==='fx'){const f=S[0],i=I[f.id]||{};const end=f.a>0?f.a+f.ftp-1:0,R=racks()[0];
     h=`<h2>${esc(T[f.t]?.n)}<small>${esc(i.pos)} · unit ${i.unit} · channel ${f.ch||'—'}${onDim(f)?' · dimmer '+f.dim:''}</small></h2>`+typeSel(f.t,'it')+(T[f.t]?.conv&&R?`<div class="g2">`+inp('Channel','ch',f.ch,'it','number','min="0" step="1"')+inp('Dimmer ('+esc(R.name)+')','dim',f.dim||'','it','number','min="0" max="'+R.n+'" step="1"')+`</div><p class="note">${onDim(f)?`Dimmer ${f.dim} of ${R.n} · ${R.kw}kW · DMX ${f.u}/${f.a}. 575W uses ${Math.round(575/(R.kw*10))}% of the dimmer.`:'Not on a dimmer yet: enter a dimmer number.'}</p>`:`<div class="g2">`+inp('Channel','ch',f.ch,'it','number','min="0" step="1"')+inp('Footprint (DMX ch)','ftp',f.ftp,'it','number','min="1" max="512" step="1"')+inp('Universe','u',f.u,'it','number','min="1" step="1"')+inp('Start address','a',f.a,'it','number','min="0" max="512" step="1"')+`</div>`)+`
-<p class="note">${onDim(f)?'':f.a>0?`Uses ${f.u}/${f.a}–${end}.`:'Not patched yet.'} ${bad.has(f.id)?'<span class="warnt">'+(onDim(f)?'That dimmer is taken by another channel, or past the end of the rack.':'Overlaps another fixture or the dimmer rack, or runs past 512.')+'</span>':''}</p>`+inp('Purpose','purpose',f.purpose)+inp('Board fixture (make · model · mode)','model',f.model||'','it','text','placeholder="e.g. Chauvet Rogue R2 Spot · '+(f.ftp||T[f.t].ch)+'ch"')+`<div class="g2">`+inp('Color / gel','color',f.color)+inp('Notes','note',f.note)+`</div><div class="g3">`+inp('X (ft)','x',r3(f.x),'it','number','step="0.25"')+inp('Y (ft)','y',r3(f.y),'it','number','step="0.25"')+inp('Rotation°','rot',f.rot||0,'it','number','step="15"')+`</div>
+<p class="note">${onDim(f)?'':f.a>0?`Uses ${f.u}/${f.a}–${end}.`:'Not patched yet.'} ${bad.has(f.id)?'<span class="warnt">'+(onDim(f)?'That dimmer is taken by another channel, or past the end of the rack.':'Overlaps another fixture or the dimmer rack, or runs past 512.')+'</span>':''}</p>`+inp('Purpose','purpose',f.purpose)+inp('Power circuit (4-gang outlet)','circ',f.circ||'','it','number','min="0" step="1"')+(f.circ>0?`<p class="note">${(()=>{const b=boxOf(f.circ);return b?'Plugs into '+esc(b.name||'PB '+(b.n||1))+', outlet '+(f.circ-pbC0(b)+1)+'.':'<span class="warnt">No 4-gang box has circuit '+f.circ+'.</span>'})()}</p>`:'')+inp('Board fixture (make · model · mode)','model',f.model||'','it','text','placeholder="e.g. Chauvet Rogue R2 Spot · '+(f.ftp||T[f.t].ch)+'ch"')+`<div class="g2">`+inp('Color / gel','color',f.color)+inp('Notes','note',f.note)+`</div><div class="g3">`+inp('X (ft)','x',r3(f.x),'it','number','step="0.25"')+inp('Y (ft)','y',r3(f.y),'it','number','step="0.25"')+inp('Rotation°','rot',f.rot||0,'it','number','step="15"')+`</div>
 <p class="note">X is from center line (+ toward SL). Y is from the stage edge (+ upstage, − into the house).</p>
 <div class="row"><button data-a="rot">Rotate 45°</button><button data-a="dup">Duplicate</button><button data-a="del" class="dan">Delete</button></div>`;
   }else if(S.length===1&&S[0].k==='pipe'){const p=S[0],n=fxs().filter(f=>pipeOf(f)===p).length;
-    h=`<h2>${esc(p.name)}<small>Pipe or truss · ${n} fixture${n===1?'':'s'} hung</small></h2>`+inp('Name','name',p.name)+`<label class="fld"><span>Drawn as</span><select id="it-style" data-s="it" data-f="style"><option value="pipe"${p.style!=='truss'?' selected':''}>Pipe or bar</option><option value="truss"${p.style==='truss'?' selected':''}>Box truss</option></select></label><div class="g2">`+inp('Trim height (ft)','trim',p.trim,'it','number','step="0.5"')+inp('Y (ft from stage edge)','y',r3(p.y),'it','number','step="0.25"')+inp('Left end X (SR)','x1',r3(p.x1),'it','number','step="0.5"')+inp('Right end X (SL)','x2',r3(p.x2),'it','number','step="0.5"')+`</div>
-<div class="row"><button data-a="pickpipe">Select its fixtures</button><button data-a="dup">Duplicate</button><button data-a="del" class="dan">Delete pipe</button></div><p class="note">Dragging a pipe brings its fixtures along. Deleting a pipe keeps its fixtures.</p>`;
+    h=`<h2>${esc(p.name)}<small>Pipe or truss · ${n} fixture${n===1?'':'s'} hung</small></h2>`+inp('Name','name',p.name)+`<label class="fld"><span>Drawn as</span><select id="it-style" data-s="it" data-f="style"><option value="pipe"${p.style!=='truss'?' selected':''}>Pipe or bar</option><option value="truss"${p.style==='truss'?' selected':''}>Box truss</option></select></label><div class="g2">`+inp('Trim height (ft)','trim',p.trim,'it','number','step="0.5"')+inp('Y (ft from stage edge)','y',r3(p.y),'it','number','step="0.25"')+inp('Length (ft)','len',r3(Math.abs(p.x2-p.x1)),'it','number','min="1" step="0.5"')+inp('Center X','cx',r3((p.x1+p.x2)/2),'it','number','step="0.5"')+inp('Left end X (SR)','x1',r3(p.x1),'it','number','step="0.5"')+inp('Right end X (SL)','x2',r3(p.x2),'it','number','step="0.5"')+`</div>
+<h3>Size</h3><div class="row">${[8,10,12,16,20,24,30].map(n=>`<button data-a="plen-${n}">${n} ft</button>`).join('')}<button data-a="plen-stage">Stage width</button></div>
+<div class="row"><button data-a="pickpipe">Select its fixtures</button><button data-a="dup">Duplicate</button><button data-a="del" class="dan">Delete bar only</button><button data-a="delpipe" class="dan">Delete bar and its lights</button></div><p class="note">Add a bar with <b>+ Pipe</b>, then pick a size. Dragging a bar brings its lights along. <b>Delete bar only</b> leaves its lights where they are.</p>`;
+  }else if(S.length===1&&S[0].k==='pbox'){const b=S[0],c0=pbC0(b),n=pbN(b),on=fxs().filter(f=>f.circ>=c0&&f.circ<c0+n).sort((a,q)=>a.circ-q.circ);
+    h=`<h2>${esc(b.name||'PB '+(b.n||1))}<small>4-gang power box · circuits ${c0}–${c0+n-1}</small></h2>`+inp('Name','name',b.name||'')+`<div class="g2">`+inp('Box number','n',b.n||1,'it','number','min="1" step="1"')+inp('First circuit','c0',c0,'it','number','min="1" step="1"')+inp('Outlets','outlets',n,'it','number','min="1" max="12" step="1"')+inp('X (ft)','x',r3(b.x),'it','number','step="0.25"')+inp('Y (ft)','y',r3(b.y),'it','number','step="0.25"')+`</div>
+<p class="note">${on.length?'Plugged in: '+on.map(f=>'circuit '+f.circ+' → ch '+(f.ch||'?')+' ('+esc(T[f.t].n)+')').join(', ')+'.':'Nothing plugged in yet. Click a light and set its Power circuit.'}</p>
+<div class="row"><button data-a="pbnum">Number all boxes</button><button data-a="dup">Duplicate</button><button data-a="del" class="dan">Delete</button></div><p class="note">Number all boxes counts them from the back of the house to upstage, stage right to stage left, and moves each light's circuit along with its box.</p>`;
   }else if(S.length===1&&S[0].k==='rack'){const r=S[0],used=fxs().filter(f=>onDim(f)&&racks()[0]===r);
     h=`<h2>${esc(r.name)}<small>${used.length} of ${r.n} dimmers used · DMX ${r.u}/${r.a}–${r.a+r.n-1}</small></h2>`+inp('Name','name',r.name)+`<div class="g2">`+inp('Dimmers','n',r.n,'it','number','min="1" max="512" step="1"')+inp('kW per dimmer','kw',r.kw,'it','number','min="0.5" step="0.1"')+inp('Universe','u',r.u,'it','number','min="1" step="1"')+inp('Start address','a',r.a,'it','number','min="1" max="512" step="1"')+inp('X (ft)','x',r3(r.x),'it','number','step="0.25"')+inp('Y (ft)','y',r3(r.y),'it','number','step="0.25"')+`</div>
 <div class="row"><button data-a="dimall">Patch all Source Fours</button><button data-a="del" class="dan">Delete</button></div><p class="note">Patch all puts every Source Four on its own dimmer, in channel order from dimmer 1. Each dimmer uses one DMX address from the rack's start address. Source Fours patch to the first rack.</p>`;
@@ -354,6 +383,7 @@ function renderPanel(){
 <div class="row"><button data-a="space">Space evenly</button><button data-a="line">Line up</button><button data-a="rot">Rotate 45°</button></div>
 <h3>Channels</h3><div class="row inl">`+inp('Number from','ch',mc||1,'m','number','min="1" step="1"')+`<button data-a="renum">Number</button></div>
 <h3>Patch in channel order</h3><div class="row inl">`+inp('Universe','u',F[0].u||1,'m','number','min="1" step="1"')+inp('Address','a',1,'m','number','min="1" max="512" step="1"')+`<button data-a="patch">Patch</button></div>`+(racks().length&&F.some(f=>T[f.t]?.conv)?`<h3>Source Fours to dimmers</h3><div class="row inl">`+inp('From dimmer','dim',Math.min(...F.filter(f=>f.dim>0).map(f=>f.dim),nextDim()||1),'m','number','min="1" step="1"')+`<button data-a="dimsel">Patch to rack</button></div>`:'')}
+    h+=`<h3>Power circuits</h3><div class="row inl">`+inp('From circuit','circ',Math.min(...F.filter(f=>f.circ>0).map(f=>f.circ),Infinity)<Infinity?Math.min(...F.filter(f=>f.circ>0).map(f=>f.circ)):1,'m','number','min="1" step="1"')+`<button data-a="circsel">Assign in channel order</button></div>`;
     h+=`<div class="row"><button data-a="dup">Duplicate</button><button data-a="del" class="dan">Delete</button></div>`;
   }
   panel.innerHTML=`<fieldset${RO?' disabled':''}>${h}</fieldset>`;
@@ -427,6 +457,13 @@ function act(a){
   else if(a==='dimall'){dimPatch(fxs().filter(f=>T[f.t]?.conv),1)}
   else if(a==='dimsel'){const n=Math.max(1,+$('#m-dim').value|0);dimPatch(F.filter(f=>T[f.t]?.conv),n)}
   else if(a==='pulpit'){const p={k:'set',id:nid(),label:'Pulpit',x:0,y:2,w:2.5,dp:2,h:3.5};D.items.push(p);sel=new Set([p.id])}
+  else if(a==='pbox'){const n=pboxes().reduce((m,b)=>Math.max(m,+b.n||0),0)+1;const p={k:'pbox',id:nid(),name:'PB '+n,n,c0:(n-1)*4+1,outlets:4,x:r3(-D.stage.w/2+2+((n-1)*4)%Math.max(4,D.stage.w-4)),y:1};D.items.push(p);sel=new Set([p.id])}
+  else if(a==='pbnum'){const B=pboxes().slice().sort((p,q)=>p.y-q.y||p.x-q.x),moves=[];let c=1;
+    B.forEach((b,i)=>{const o=pbC0(b),n=pbN(b);moves.push({o,n,c});if(/^PB \d+$/.test(b.name||'')||!b.name)b.name='PB '+(i+1);b.n=i+1;b.c0=c;c+=n});
+    for(const f of fxs()){const m=moves.find(m=>f.circ>=m.o&&f.circ<m.o+m.n);if(m)f.circ=m.c+(f.circ-m.o)}}
+  else if(a==='circsel'){let c=Math.max(1,+$('#m-circ').value|0);F.slice().sort((p,q)=>(p.ch||1e9)-(q.ch||1e9)).forEach(f=>f.circ=c++)}
+  else if(a.startsWith('plen-')&&S.length===1&&S[0].k==='pipe'){const p=S[0],L=a==='plen-stage'?D.stage.w:+a.slice(5),cx=(p.x1+p.x2)/2;p.x1=r3(cx-L/2);p.x2=r3(cx+L/2)}
+  else if(a==='delpipe'&&S.length===1&&S[0].k==='pipe'){const p=S[0],gone=new Set(fxs().filter(f=>pipeOf(f)===p).map(f=>f.id));gone.add(p.id);D.items=D.items.filter(i=>!gone.has(i.id));sel.clear()}
   else if(a==='set'){const p={k:'set',id:nid(),label:'Position',x:0,y:r3(D.stage.d/2),w:4,dp:4,h:0};D.items.push(p);sel=new Set([p.id])}
   else if(a==='del'){if(!S.length)return;D.items=D.items.filter(i=>!sel.has(i.id));sel.clear()}
   else if(a==='rot'){if(!F.length)return;F.forEach(f=>f.rot=((+f.rot||0)+45)%360)}
@@ -448,7 +485,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='save')save();
 });
 panel.addEventListener('input',e=>{const el=e.target;if(!el.dataset.f||el.tagName==='SELECT'||el.type==='checkbox')return;apply(el);renderHead();renderPlot();renderTable()});
-panel.addEventListener('change',e=>{const el=e.target;if(!el.dataset.f)return;apply(el);commit();if(el.tagName==='SELECT'||el.type==='checkbox'||el.dataset.s==='stage')renderAll();else{renderHead();renderPlot();renderTable()}});
+panel.addEventListener('change',e=>{const el=e.target;if(!el.dataset.f)return;apply(el);commit();if(el.tagName==='SELECT'||el.type==='checkbox'||el.dataset.s==='stage')renderAll();else{renderHead();renderPlot();renderTable();if(['circ','n','c0','outlets','len','cx'].includes(el.dataset.f))setTimeout(renderPanel)}});
 function apply(el){const s=el.dataset.s,f=el.dataset.f;if(s==='m')return;
   let v=el.type==='checkbox'?el.checked:el.value;
   if(el.type==='number'){if(el.value===''||!isFinite(+el.value))return;v=+el.value}
@@ -461,6 +498,8 @@ function apply(el){const s=el.dataset.s,f=el.dataset.f;if(s==='m')return;
     if(f==='t'){if(i.ftp===T[i.t]?.ch||onDim(i))i.ftp=T[v].ch;if(!T[v].conv){if(i.dim){delete i.dim;Object.assign(i,nextAddr(i.ftp))}}else if(!i.dim&&racks().length){const dm=nextDim();if(dm)i.dim=dm}i.t=v;sync();continue}
     if(['ch','u','a','ftp','n','dim'].includes(f))v=Math.max(f==='u'||f==='ftp'||f==='n'?1:0,Math.round(v));
     if(f==='rot')v=((v%360)+360)%360;
+    if(i.k==='pipe'&&(f==='len'||f==='cx')){const L=f==='len'?Math.max(1,v):Math.abs(i.x2-i.x1),c=f==='cx'?v:(i.x1+i.x2)/2;i.x1=r3(c-L/2);i.x2=r3(c+L/2);continue}
+    if(f==='circ'||(i.k==='pbox'&&['n','c0','outlets'].includes(f)))v=Math.max(f==='circ'?0:1,Math.round(v));
     if(f==='y'&&i.k==='pipe'){const dy=v-i.y;fxs().filter(x=>pipeOf(x)===i).forEach(x=>x.y=r3(x.y+dy))}
     i[f]=v}
 }
@@ -532,12 +571,12 @@ function sheetSVG(){const F=frame(),W=F.x1-F.x0,H=F.y1-F.y0,k=Math.min(48,5200/M
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r3(F.x0)} ${r3(F.y0)} ${r3(W)} ${r3(H)}" width="${Math.round(W*k)}" height="${Math.round(H*k)}">`+drawPlot(true)+'</svg>'}
 const slug=()=>(D.sheet.venue||'plot').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-plot';
 async function svgPng(){const src=sheetSVG(),url=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));try{const img=new Image();img.src=url;await img.decode();const m=src.match(/width="(\d+)" height="(\d+)"/),k=Math.min(1,4200/+m[1]);const cv=document.createElement('canvas');cv.width=Math.round(m[1]*k);cv.height=Math.round(m[2]*k);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(r,'image/png'))}finally{URL.revokeObjectURL(url)}}
-function csv(){sync();const I=posInfo(),q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const L=fxs().slice().sort((a,b)=>(a.ch||1e9)-(b.ch||1e9));return ['Channel,Position,Unit,Type,Purpose,Color,Dimmer,Universe,Address,Footprint,Notes,X ft,Y ft,Rotation',...L.map(f=>[f.ch,I[f.id].pos,I[f.id].unit,T[f.t].n,f.purpose,f.color,onDim(f)?f.dim:'',f.a>0?f.u:'',f.a||'',f.ftp,f.note,f.x,f.y,f.rot].map(q).join(','))].join('\n')}
+function csv(){sync();const I=posInfo(),q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const L=fxs().slice().sort((a,b)=>(a.ch||1e9)-(b.ch||1e9));const pb=f=>{const b=boxOf(f.circ);return b?(b.name||'PB '+(b.n||1))+' outlet '+(f.circ-pbC0(b)+1):''};return ['Channel,Position,Unit,Type,Purpose,Color,Dimmer,Universe,Address,Footprint,Power circuit,Power box,Notes,X ft,Y ft,Rotation',...L.map(f=>[f.ch,I[f.id].pos,I[f.id].unit,T[f.t].n,f.purpose,f.color,onDim(f)?f.dim:'',f.a>0?f.u:'',f.a||'',f.ftp,f.circ||'',pb(f),f.note,f.x,f.y,f.rot].map(q).join(','))].join('\n')}
 // Patch list for a light board: one row per channel, in channel order, with the address the console needs.
 function boardCsv(){sync();const I=posInfo(),q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L=fxs().slice().sort((a,b)=>(a.ch||1e9)-(b.ch||1e9)||I[a.id].ord-I[b.id].ord);
-  return ['Channel,Universe,Address,Universe/Address,Absolute DMX,Footprint (ch),Fixture type,Board fixture (make · model · mode),Dimmer,Position,Unit,Purpose,Color,Notes',
-    ...L.map(f=>{const ok=f.a>0;return [f.ch||'',ok?f.u:'',ok?f.a:'',ok?f.u+'/'+f.a:'',ok?(f.u-1)*512+f.a:'',f.ftp,T[f.t].n,f.model||(T[f.t].conv?'Dimmer (1 ch)':''),onDim(f)?f.dim:'',I[f.id].pos,I[f.id].unit,f.purpose,f.color,f.note].map(q).join(',')})].join('\n')}
+  return ['Channel,Universe,Address,Universe/Address,Absolute DMX,Footprint (ch),Fixture type,Board fixture (make · model · mode),Dimmer,Power circuit,Position,Unit,Purpose,Color,Notes',
+    ...L.map(f=>{const ok=f.a>0;return [f.ch||'',ok?f.u:'',ok?f.a:'',ok?f.u+'/'+f.a:'',ok?(f.u-1)*512+f.a:'',f.ftp,T[f.t].n,f.model||(T[f.t].conv?'Dimmer (1 ch)':''),onDim(f)?f.dim:'',f.circ||'',I[f.id].pos,I[f.id].unit,f.purpose,f.color,f.note].map(q).join(',')})].join('\n')}
 function dl(name,data){if(DL)return DL.save({filename:name,data});const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve()}
 function saveFile(){D.rev=(D.rev|0)+1;D.savedAt=new Date().toISOString();dl(slug()+'.html',new Blob([buildDoc()],{type:'text/html'}));savedSnap=JSON.stringify(D);lastSnap=savedSnap;draft();renderStat()}
 async function exportAs(x){const note=$('#expnote');if(!DL&&!SA){note.textContent='Exports work when this page is opened in Claude or as a file in a browser.';return}
@@ -553,7 +592,7 @@ async function exportAs(x){const note=$('#expnote');if(!DL&&!SA){note.textConten
 $('#imp').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const note=$('#expnote');
   if(RO){note.textContent='Only editors can open a backup into this plot.';return}
   try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.items)||!d.stage||!d.sheet)throw 0;
-    d.items=d.items.filter(i=>i&&['fx','pipe','set'].includes(i.k)&&(i.k!=='fx'||T[i.t]));d.rev=D.rev;d.savedAt=D.savedAt;D=d;nId=0;for(const it of D.items){it.id=nid()}sel.clear();commit();renderAll();fit();note.textContent='Opened '+file.name+'. Save to keep it.'}
+    d.items=d.items.filter(i=>i&&['fx','pipe','set','rack','pbox'].includes(i.k)&&(i.k!=='fx'||T[i.t]));d.rev=D.rev;d.savedAt=D.savedAt;D=d;nId=0;for(const it of D.items){it.id=nid()}sel.clear();commit();renderAll();fit();note.textContent='Opened '+file.name+'. Save to keep it.'}
   catch(err){note.textContent='That file is not a plot backup from this page.'}});
 
 /* ---------- 3D ---------- */
@@ -722,6 +761,8 @@ const GUIDE=`<div class="gbox" role="dialog" aria-modal="true" aria-labelledby="
 <li><b>Move it:</b> drag it. Arrow keys nudge it, <kbd>R</kbd> rotates it 45°.</li>
 <li><b>Edit it:</b> click a light and fill in channel, purpose, color, dimmer or DMX address in the panel on the right.</li>
 <li><b>Addresses for the light board:</b> click a light and set its <b>Universe</b> and <b>Start address</b> (Source Fours get a <b>Dimmer</b> number and take their address from the dimmer rack). Type the console fixture in <b>Board fixture</b>, for example the make, model and mode. To address many lights at once, select them and use <b>Patch in channel order</b>. A red note warns when two lights overlap. To print addresses on the plot, click empty space and tick <b>DMX addresses</b> under <b>Show on the plot</b>, and press <b>Light board patch · CSV</b> under Export for the list to enter in the console (channel, universe/address, fixture and mode, in channel order).</li>
+<li><b>4-gang power boxes:</b> press <b>+ 4-gang box</b> and drag it into place. Each box shows its number and the circuit number over each outlet (box 1 = circuits 1–4, box 2 = 5–8 …). Click a light and type its <b>Power circuit</b>, or select several lights and use <b>Assign in channel order</b>. <b>Number all boxes</b> renumbers them in order and keeps every light on its outlet. Tick <b>Power circuits</b> under Show on the plot to print them, and both CSV exports list each light's circuit and box.</li>
+<li><b>Bars:</b> <b>+ Pipe</b> adds a bar. Click it to rename it, set its length (or pick 8–30 ft or stage width), trim height and position. <b>Delete bar and its lights</b> removes both; <b>Delete bar only</b> keeps the lights.</li>
 <li><b>Several at once:</b> Shift-click lights or drag a box around them, then number channels, patch addresses or patch them to the dimmer rack together.</li>
 <li><b>Pipes, set pieces and the rack:</b> click one to rename it, change its trim height or size. Click empty space to edit the title block and room sizes (stage width, depth, extension, seating).</li>
 
@@ -796,7 +837,7 @@ function cloudReconcile(){const m=C.meta;if(!m)return;const here=cj(),rec=getRec
   if(C.conflict)return;C.conflict=true;banner('The cloud copy of this plot is different from the one on this screen.','Choose which to keep',openCloud)}
 function cloudApply(){const m=C.meta;if(!m||RO)return;let o;try{o=JSON.parse(m.data)}catch(e){return}
   undoS.push(JSON.stringify(D));if(undoS.length>150)undoS.shift();redoS=[];
-  const old=(+o.v||0)<3;restore(JSON.stringify(Object.assign(migrate(o),{rev:D.rev,savedAt:D.savedAt})));setRec(m.rev,m.data);C.conflict=false;if(old){C.touched=true;if(C.auto)cloudSoon()}
+  const old=(+o.v||0)<VER;restore(JSON.stringify(Object.assign(migrate(o),{rev:D.rev,savedAt:D.savedAt})));setRec(m.rev,m.data);C.conflict=false;if(old){C.touched=true;if(C.auto)cloudSoon()}
   try{localStorage.setItem(DKEY,JSON.stringify({base:D.rev,json:JSON.stringify(D)}))}catch(e){}renderStat();renderCloud()}
 function cloudTouch(){if(!C.linked)return;C.touched=true;renderCloud();if(C.auto&&!C.conflict)cloudSoon()}
 function cloudSoon(){clearTimeout(C.timer);C.timer=setTimeout(()=>cloudPush(false),1500)}
