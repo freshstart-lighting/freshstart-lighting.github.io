@@ -156,7 +156,7 @@ function seed(){
   sym([2,6,10],x=>F('s4par',x,-6,'Front wash','R02',180));
   [10.5,7.5,4.5,1.5,-1.5,-4.5,-7.5,-10.5].forEach((x,i)=>F('s4',x,-12,'Front key · area '+(Math.floor(i/2)+1),'R02',180,'26°'));
   sym([3,9],x=>F('wash',x,-18,'Front color wash','',180));
-  P('Tech balcony',-32,-10,10,12);[-6,-2,2,6].forEach(x=>F('s4',x,-32,'Front fill · tech balcony','R02',180,'19°'));
+  {const by=backY({ext:6,house:44});P('Tech balcony',by,-10,10,12);[-6,-2,2,6].forEach(x=>F('s4',x,by,'Front fill · tech balcony','R02',180,'19°'))}
   [-23.5,-20,-16.5].forEach(x=>{F('s4',x,-10,'Side front from HL','R02',225,'36°');F('s4',x,-20,'Side front from HL','R02',225,'26°')});
   [23.5,20,16.5].forEach(x=>{F('s4',x,-10,'Side front from HR','R02',135,'36°');F('s4',x,-20,'Side front from HR','R02',135,'26°')});
   sym([4,12],x=>F('wash',x,3,'Top wash · downstage'));
@@ -176,10 +176,10 @@ function seed(){
 }
 let D=null;
 // v3: drums and keys swap sides (the in-ear guitar stays beside the keys), and the pulpit comes off the default plot.
-const VER=4;
+const VER=5;const backY=st=>-r3((+(st&&st.ext)||0)+2+(+(st&&st.house)||44)-3);
 function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=VER)return d;
-  if((+d.v||0)<3)migrate3(d);
-  // v4: house bar 4 has no lights; a tech balcony behind it carries four Source Fours.
+  const v0=+d.v||0;if(v0<3)migrate3(d);
+  if(v0<4){// v4: house bar 4 has no lights; a tech balcony behind it carries four Source Fours.
   const P=d.items.filter(i=>i&&i.k==='pipe'),b4=P.find(i=>/house bar 4/i.test(i.name||''));
   if(b4)d.items=d.items.filter(f=>!(f&&f.k==='fx'&&Math.abs(f.y-b4.y)<.7&&f.x>=Math.min(b4.x1,b4.x2)-1&&f.x<=Math.max(b4.x1,b4.x2)+1));
   if(!P.some(i=>/tech balcony/i.test(i.name||''))){
@@ -190,7 +190,9 @@ function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=VER)return d;
     d.items.push({k:'pipe',id:id(),name:'Tech balcony',y,x1:-10,x2:10,trim:12,style:'pipe'});
     [-6,-2,2,6].forEach(x=>{const f={k:'fx',id:id(),t:'s4',x,y,rot:180,purpose:'Front fill · tech balcony',color:'R02',ch:++ch,u:1,a:0,ftp:1,note:'19° · 575W on dimmer'};
       const k=nextDm();if(k){f.dim=k;f.u=rk.u;f.a=rk.a+k-1}d.items.push(f)});
-  }
+  }}
+  // v5: the tech balcony is at the very back of the house.
+  {const bal=d.items.find(i=>i&&i.k==='pipe'&&/tech balcony/i.test(i.name||''));if(bal&&Math.abs(bal.y+32)<.7){const ny=backY(d.stage),oy=bal.y;d.items.forEach(f=>{if(f.k==='fx'&&Math.abs(f.y-oy)<.7&&f.x>=Math.min(bal.x1,bal.x2)-1&&f.x<=Math.max(bal.x1,bal.x2)+1)f.y=ny});bal.y=ny}}
   d.v=VER;return d}
 function migrate3(d){
   const sets=d.items.filter(i=>i&&i.k==='set'),L=i=>String(i.label||''),dr=sets.find(i=>/drum/i.test(L(i))),ky=sets.find(i=>/^keys|keyboard/i.test(L(i)));
@@ -285,7 +287,7 @@ function drawPlot(print,mq){
   if(!print&&L.grid)s+=`<rect x="${r3(Fr.x0)}" y="${r3(Fr.y0)}" width="${r3(Fr.tx-Fr.x0)}" height="${r3(Fr.y1-Fr.y0)}" fill="url(#g5)"/>`;
   // house
   s+=`<rect class="house" x="${-hw/2}" y="${e+2}" width="${hw}" height="${house}"/>`;{let z='';for(let y=e+5;y<e+2+house-4;y+=3)z+=`M${r3(-hw/2+4)} ${y}H-3M3 ${y}H${r3(hw/2-4)}`;s+=`<path d="${z}" stroke="#e6e2db" stroke-width=".07" stroke-dasharray=".55 .3" fill="none"/>`}
-  s+=tx(0,e+2+house-2.2,1.1,'HOUSE','t mute',' text-anchor="middle" font-weight="700" letter-spacing=".3"')+(D.sheet.seats?tx(0,e+2+house-1,.6,'SEATING: '+String(D.sheet.seats).toUpperCase(),'t mute',' text-anchor="middle"'):'');
+  s+=tx(0,r3(e+2+house*.62),1.1,'HOUSE','t mute',' text-anchor="middle" font-weight="700" letter-spacing=".3"')+(D.sheet.seats?tx(0,r3(e+2+house*.62+1.2),.6,'SEATING: '+String(D.sheet.seats).toUpperCase(),'t mute',' text-anchor="middle"'):'');
   // stage
   s+=`<rect class="stg" x="${-h}" y="${-d}" width="${w}" height="${d+e}"/><path class="cl" d="M0 ${e+2+house}V${-d-1.3}"/>`+(e>0?`<path class="dim" stroke-dasharray=".5 .25" d="M${-h} 0H${h}"/>`+tx(-h/2,e/2+.25,.55,'STAGE EXTENSION · '+fi(w)+' × '+fi(e),'t mute',' text-anchor="middle"'):'')+tx(.25,-d-.5,.6,'C/L','t mute');
   s+=tx(-h,e+.95,.55,'STAGE RIGHT','t mute',' font-weight="700"')+tx(h,e+.95,.55,'STAGE LEFT','t mute',' font-weight="700" text-anchor="end"')+tx(0,e+.95,.5,'DOWNSTAGE EDGE','t mute',' text-anchor="middle"');
