@@ -143,7 +143,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()
 
 /* ---------- data ---------- */
 let nId=0;
-const nid=()=>'i'+(++nId);
+// never hand out an id already in the plot (migrations and cloud copies add items with their own ids)
+const nid=()=>{if(D&&Array.isArray(D.items))for(const it of D.items){const n=+String(it.id).slice(1);if(n>nId)nId=n}return 'i'+(++nId)};
 function seed(){
   const it=[];
   const P=(name,y,x1,x2,trim,style='pipe')=>it.push({k:'pipe',id:nid(),name,y,x1,x2,trim,style});
@@ -171,12 +172,12 @@ function seed(){
   [-9,-3,3,9].forEach((x,i)=>S('Vocal '+(i+1),x,-2.5,3,3));
   it.push({k:'rack',id:nid(),name:'Dimmer rack',n:48,kw:2.4,u:1,a:1,x:-24.5,y:5.5,w:2.5,dp:2});
   const d={v:VER,rev:0,sheet:{venue:'Fresh Start Church',place:'Egg Harbor Township, NJ',show:'Weekend services',seats:'0–800 chairs (flexible)',designer:'Kings Lighting Design',drawn:'',date:today(),revision:'A',sheetno:'LX-1',notes:'Stage is 36 ft wide with a full-width 6 ft stage extension in front (depth is a placeholder). Drums SL, keys SR, in-ear guitar beside the keys, two guitars center, singers on the extension. Sanctuary seats 0–800 on flexible chairs. Source Fours run on the 48-way dimmer rack (1/1–48); LED fixtures start at 1/49. Stage depth, house size, trims and bar positions are placeholders: verify in the room.'},stage:{w:36,d:18,ext:6,sh:3,house:44,hw:64},labels:{ch:true,unit:true,col:true,addr:false,grid:false},items:it};
-  D=d;renumber(fxs(),1);dimPatch(fxs().filter(f=>T[f.t].conv),1);const R=racks()[0];patch(fxs().filter(f=>!T[f.t].conv).sort((a,b)=>a.ch-b.ch),R.u,R.a+R.n);
+  migrate6(d);D=d;renumber(fxs(),1);dimPatch(fxs().filter(f=>T[f.t].conv),1);const R=racks()[0];patch(fxs().filter(f=>!T[f.t].conv).sort((a,b)=>a.ch-b.ch),R.u,R.a+R.n);
   return d;
 }
 let D=null;
 // v3: drums and keys swap sides (the in-ear guitar stays beside the keys), and the pulpit comes off the default plot.
-const VER=5;const backY=st=>-r3((+(st&&st.ext)||0)+2+(+(st&&st.house)||44)-3);
+const VER=6;const backY=st=>-r3((+(st&&st.ext)||0)+2+(+(st&&st.house)||44)-3);
 function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=VER)return d;
   const v0=+d.v||0;if(v0<3)migrate3(d);
   if(v0<4){// v4: house bar 4 has no lights; a tech balcony behind it carries four Source Fours.
@@ -193,7 +194,39 @@ function migrate(d){if(!d||!Array.isArray(d.items)||(+d.v||0)>=VER)return d;
   }}
   // v5: the tech balcony is at the very back of the house.
   {const bal=d.items.find(i=>i&&i.k==='pipe'&&/tech balcony/i.test(i.name||''));if(bal&&Math.abs(bal.y+32)<.7){const ny=backY(d.stage),oy=bal.y;d.items.forEach(f=>{if(f.k==='fx'&&Math.abs(f.y-oy)<.7&&f.x>=Math.min(bal.x1,bal.x2)-1&&f.x<=Math.max(bal.x1,bal.x2)+1)f.y=ny});bal.y=ny}}
+  if((+d.v||0)<6||!d.room6)migrate6(d);
   d.v=VER;return d}
+// v6: what the room really has, from photos of the sanctuary (positions are best guesses; drag to fix).
+function migrate6(d){if(d.room6)return d;d.room6=1;d.stage=d.stage||{};if(d.stage.chamf==null)d.stage.chamf=3;
+  let mx=0;for(const it of d.items){const n=+String(it.id).slice(1);if(n>mx)mx=n}const id=()=>'i'+(++mx);
+  const fx=d.items.filter(i=>i.k==='fx');let ch=fx.reduce((m,f)=>Math.max(m,+f.ch||0),0);
+  const rk=d.items.find(i=>i.k==='rack'),U=rk?+rk.u||1:1;
+  const top={};const bump=(u,e)=>{top[u]=Math.max(top[u]||0,e)};if(rk)bump(U,(+rk.a||1)+(+rk.n||0)-1);for(const f of fx)if(!(f.dim>0)&&f.a>0)bump(+f.u||1,+f.a+(+f.ftp||1)-1);let cu=U;
+  const has=l=>d.items.some(i=>i.k==='set'&&String(i.label||'').toLowerCase()===l.toLowerCase());
+  const S=(label,x,y,w,dp)=>{if(!has(label))d.items.push({k:'set',id:id(),label,x,y,w,dp,h:0})};
+  const F=(t,x,y,purpose,color,rot,note)=>{const fp=T[t].ch,f={k:'fx',id:id(),t,x,y,rot,purpose,color,ch:++ch,u:U,a:0,ftp:fp,note};while((top[cu]||0)+fp>512&&cu<U+8)cu++;if((top[cu]||0)+fp<=512){f.u=cu;f.a=(top[cu]||0)+1;top[cu]=f.a+fp-1}d.items.push(f)};
+  const W=(+d.stage.w||36)/2,HW=(+d.stage.hw||64)/2,E=+d.stage.ext||0,HS=+d.stage.house||44,back=-(E+2+HS);
+  // tech balcony: two Source Fours by ProPresenter, two by the lighting console
+  const bal=d.items.find(i=>i.k==='pipe'&&/tech balcony/i.test(i.name||''));
+  if(bal){const on=fx.filter(f=>Math.abs(f.y-bal.y)<.7&&f.x>=Math.min(bal.x1,bal.x2)-1&&f.x<=Math.max(bal.x1,bal.x2)+1).sort((a,b)=>a.x-b.x);
+    if(on.length===4&&on.map(f=>f.x).join()==='-6,-2,2,6'){[-8,-6,-2,0].forEach((x,k)=>{on[k].x=x;on[k].purpose='Front fill · tech balcony · by '+(k<2?'ProPresenter':'lighting console')})}
+    const by=r3(bal.y-2.2);S('ProPresenter',-7,by,4,1.4);S('Lighting console',-1,by,4,1.4);S('Sound console',5.5,by,6,1.4)}
+  // house bars hang farther apart than first drawn (about 10 ft); lights on them move with them
+  for(const [nm,oy,ny] of [['House bar 2',-12,-16],['House bar 3',-18,-26],['House bar 4',-24,-36]]){const pp=d.items.find(i=>i.k==='pipe'&&i.name===nm);
+    if(pp&&Math.abs(pp.y-oy)<.01){d.items.forEach(f=>{if(f.k==='fx'&&Math.abs(f.y-oy)<.7&&f.x>=Math.min(pp.x1,pp.x2)-1&&f.x<=Math.max(pp.x1,pp.x2)+1)f.y=ny});pp.y=ny}}
+  // over the stage and video
+  S('Cross (hanging)',0,1,3,.6);
+  const SX=Math.min(W+8,HW-5);S('Screen SR',-SX,0,7,.5);S('Screen SL',SX,0,7,.5);
+  S('Projector → SR screen',-SX,-5,1.6,1.2);S('Projector → SL screen',SX,-5,1.6,1.2);
+  S('Center projector → curtain',0,-11,1.6,1.2);
+  // side walls: air ducts with small fixtures under them, and red uplights on the wall columns
+  const dy0=-(E+5),dy1=Math.max(back+6,-(E+2+HS*.75));
+  S('Air duct HL',-(HW-1.5),r3((dy0+dy1)/2),2,r3(dy0-dy1+2));S('Air duct HR',HW-1.5,r3((dy0+dy1)/2),2,r3(dy0-dy1+2));
+  for(let k=0;k<8;k++){const y=r3(dy0-k*(dy0-dy1)/7);F('par',-(HW-3),y,'Side light · under HL duct','',210,'');F('par',HW-3,y,'Side light · under HR duct','',150,'')}
+  for(const y of [-(E+8),-(E+18)]){F('par',-(HW-.8),y,'Wall uplight · column','Red',90,'Floor');F('par',HW-.8,y,'Wall uplight · column','Red',270,'Floor')}
+  // the battens along the upstage curtain are its ground row
+  for(const f of d.items)if(f.k==='fx'&&f.t==='bar'&&f.purpose==='Wall wash · uplight')f.purpose='Curtain ground row';
+  return d}
 function migrate3(d){
   const sets=d.items.filter(i=>i&&i.k==='set'),L=i=>String(i.label||''),dr=sets.find(i=>/drum/i.test(L(i))),ky=sets.find(i=>/^keys|keyboard/i.test(L(i)));
   if(dr&&ky){const a=dr.x;dr.x=ky.x;ky.x=a}
@@ -289,10 +322,10 @@ function drawPlot(print,mq){
   s+=`<rect x="${r3(Fr.x0)}" y="${r3(Fr.y0)}" width="${r3(Fr.x1-Fr.x0)}" height="${r3(Fr.y1-Fr.y0)}" fill="#fff"/>`;
   if(!print&&L.grid)s+=`<rect x="${r3(Fr.x0)}" y="${r3(Fr.y0)}" width="${r3(Fr.tx-Fr.x0)}" height="${r3(Fr.y1-Fr.y0)}" fill="url(#g5)"/>`;
   // house
-  s+=`<rect class="house" x="${-hw/2}" y="${e+2}" width="${hw}" height="${house}"/>`;{let z='';for(let y=e+5;y<e+2+house-4;y+=3)z+=`M${r3(-hw/2+4)} ${y}H-3M3 ${y}H${r3(hw/2-4)}`;s+=`<path d="${z}" stroke="#e6e2db" stroke-width=".07" stroke-dasharray=".55 .3" fill="none"/>`}
-  s+=tx(0,r3(e+2+house*.62),1.1,'HOUSE','t mute',' text-anchor="middle" font-weight="700" letter-spacing=".3"')+(D.sheet.seats?tx(0,r3(e+2+house*.62+1.2),.6,'SEATING: '+String(D.sheet.seats).toUpperCase(),'t mute',' text-anchor="middle"'):'');
+  s+=`<rect class="house" x="${-hw/2}" y="${e+2}" width="${hw}" height="${house}"/>`;{let z='';const cw=Math.min(12,hw/2-6),ow=hw/2-4,tl=.32,top=e+3;for(let y=e+5;y<e+2+house-4;y+=3){z+=`M${r3(-cw)} ${y}H-1.5M1.5 ${y}H${r3(cw)}`;if(ow>cw+3){const y2=Math.max(top,y-(ow-cw-2)*tl);z+=`M${r3(-cw-2)} ${y}L${r3(-ow)} ${r3(y2)}M${r3(cw+2)} ${y}L${r3(ow)} ${r3(y2)}`}}s+=`<path d="${z}" stroke="#e6e2db" stroke-width=".07" stroke-dasharray=".55 .3" fill="none"/>`}
+  s+=tx(0,r3(e+2+house*.8),1.1,'HOUSE','t mute',' text-anchor="middle" font-weight="700" letter-spacing=".3"')+(D.sheet.seats?tx(0,r3(e+2+house*.8+1.2),.6,'SEATING: '+String(D.sheet.seats).toUpperCase(),'t mute',' text-anchor="middle"'):'');
   // stage
-  s+=`<rect class="stg" x="${-h}" y="${-d}" width="${w}" height="${d+e}"/><path class="cl" d="M0 ${e+2+house}V${-d-1.3}"/>`+(e>0?`<path class="dim" stroke-dasharray=".5 .25" d="M${-h} 0H${h}"/>`+tx(-h/2,e/2+.25,.55,'STAGE EXTENSION · '+fi(w)+' × '+fi(e),'t mute',' text-anchor="middle"'):'')+tx(.25,-d-.5,.6,'C/L','t mute');
+  s+=(()=>{const c=Math.max(0,Math.min(+D.stage.chamf||0,h,d+e));return c?`<path class="stg" d="M${-h} ${-d}H${h}V${r3(e-c)}L${r3(h-c)} ${e}H${r3(-h+c)}L${-h} ${r3(e-c)}Z"/>`:`<rect class="stg" x="${-h}" y="${-d}" width="${w}" height="${d+e}"/>`})()+`<path class="cl" d="M0 ${e+2+house}V${-d-1.3}"/>`+(e>0?`<path class="dim" stroke-dasharray=".5 .25" d="M${-h} 0H${h}"/>`+tx(-h/2,e/2+.25,.55,'STAGE EXTENSION · '+fi(w)+' × '+fi(e),'t mute',' text-anchor="middle"'):'')+tx(.25,-d-.5,.6,'C/L','t mute');
   s+=tx(-h,e+.95,.55,'STAGE RIGHT','t mute',' font-weight="700"')+tx(h,e+.95,.55,'STAGE LEFT','t mute',' font-weight="700" text-anchor="end"')+tx(0,e+.95,.5,'DOWNSTAGE EDGE','t mute',' text-anchor="middle"');
   for(const q of stairsGeo()){const x0=q.x-q.run/2,y0=-q.y-q.wid/2;let z='';for(let k=1;k<q.n;k++)z+=`M${r3(x0+q.run*k/q.n)} ${r3(y0)}V${r3(y0+q.wid)}`;s+=`<g class="stairs"><rect class="stg" x="${r3(x0)}" y="${r3(y0)}" width="${q.run}" height="${r3(q.wid)}"/><path class="dim" d="${z}M${r3(q.sd>0?x0+.4:x0+q.run-.4)} ${r3(-q.y)}H${r3(q.sd>0?x0+q.run-.5:x0+.5)}"/>${tx(q.x,y0-.25,.42,'STAIRS','t mute',' text-anchor="middle"')}</g>`}
   // dimensions
@@ -361,7 +394,7 @@ function renderPanel(){
   const S=[...sel].map(byId).filter(Boolean),I=posInfo(),bad=conflicts();let h='';
   if(!S.length){const st=D.sheet,g=D.stage,L=D.labels;
     h=`<h2>Sheet and room<small>Title block, room size and what the plot shows</small></h2>`+inp('Venue','venue',st.venue,'sheet')+inp('Address','place',st.place,'sheet')+inp('Show or use','show',st.show,'sheet')+inp('Seating','seats',st.seats,'sheet')+`<div class="g2">`+inp('Designer','designer',st.designer,'sheet')+inp('Drawn by','drawn',st.drawn,'sheet')+inp('Date','date',st.date,'sheet','date')+inp('Revision','revision',st.revision,'sheet')+inp('Sheet number','sheetno',st.sheetno,'sheet')+`</div><label class="fld"><span>Notes</span><textarea id="sheet-notes" data-s="sheet" data-f="notes">${esc(st.notes)}</textarea></label>
-<h3>Room (feet)</h3><div class="g2">`+inp('Stage width','w',g.w,'stage','number','min="4" step="0.5"')+inp('Stage depth','d',g.d,'stage','number','min="4" step="0.5"')+inp('Extension depth (in front)','ext',g.ext||0,'stage','number','min="0" step="0.5"')+inp('Stage height','sh',g.sh??3,'stage','number','min="0" step="0.25"')+inp('House width','hw',g.hw,'stage','number','min="4" step="1"')+inp('House depth','house',g.house,'stage','number','min="4" step="1"')+`</div>
+<h3>Room (feet)</h3><div class="g2">`+inp('Stage width','w',g.w,'stage','number','min="4" step="0.5"')+inp('Stage depth','d',g.d,'stage','number','min="4" step="0.5"')+inp('Extension depth (in front)','ext',g.ext||0,'stage','number','min="0" step="0.5"')+inp('Front corner cut (angled)','chamf',g.chamf||0,'stage','number','min="0" step="0.5"')+inp('Stage height','sh',g.sh??3,'stage','number','min="0" step="0.25"')+inp('House width','hw',g.hw,'stage','number','min="4" step="1"')+inp('House depth','house',g.house,'stage','number','min="4" step="1"')+`</div>
 <h3>Show on the plot</h3>${[['ch','Channel numbers'],['unit','Unit numbers'],['col','Color / gel codes'],['addr','DMX addresses'],['circ','Power circuits (4-gang)'],['grid','1 ft grid while editing']].map(([k,l])=>`<label class="chk"><input type="checkbox" id="lab-${k}" data-s="lab" data-f="${k}"${L[k]?' checked':''}>${l}</label>`).join('')}
 <p class="note">The stage is 36 ft wide with four center bars and four wing bars over the house. Stage depth, house size, trims and the rig on each bar are placeholders: set the real numbers here and drag things to match.</p>`;
   }else if(S.length===1&&S[0].k==='fx'){const f=S[0],i=I[f.id]||{};const end=f.a>0?f.a+f.ftp-1:0,R=racks()[0];
@@ -502,7 +535,7 @@ function apply(el){const s=el.dataset.s,f=el.dataset.f;if(s==='m')return;
   let v=el.type==='checkbox'?el.checked:el.value;
   if(el.type==='number'){if(el.value===''||!isFinite(+el.value))return;v=+el.value}
   if(s==='sheet'){D.sheet[f]=v;return}
-  if(s==='stage'){D.stage[f]=Math.max(f==='ext'||f==='sh'?0:4,v);return}
+  if(s==='stage'){D.stage[f]=Math.max(f==='ext'||f==='sh'||f==='chamf'?0:4,v);return}
   if(s==='lab'){D.labels[f]=v;return}
   if(s==='outlet'){const c=+f;fxs().forEach(x=>{if(x.circ===c)x.circ=0});const L=v&&byId(v);if(L&&L.k==='fx')L.circ=c;return}
   const S=[...sel].map(byId).filter(Boolean).filter(i=>s!=='many'||i.k==='fx');
